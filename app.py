@@ -1013,3 +1013,124 @@ st.markdown("""
     Mall Insights | Customer Segmentation Dashboard
 </div>
 """, unsafe_allow_html=True)
+
+
+# =========================================================
+# PROJECT INFORMATION & TEAM MEMBERS
+# =========================================================
+
+st.markdown("<br>", unsafe_allow_html=True)
+st.markdown("---")
+
+st.markdown("""
+<div style="text-align: center; padding: 15px 0 25px 0;">
+
+    <div style="
+        color: #3159A6;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    ">
+        PROJECT INFORMATION
+    </div>
+
+    <div style="
+        color: #192A46;
+        font-size: 22px;
+        font-weight: 800;
+        margin-top: 10px;
+    ">
+        Mall Customer Segmentation
+    </div>
+
+    <div style="
+        color: #65728A;
+        font-size: 14px;
+        margin-top: 12px;
+        line-height: 1.8;
+    ">
+        <b>Course:</b> Data Mining and Visualization<br>
+        Department of Statistics<br>
+        Faculty of Science and Data Analytics
+    </div>
+
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("<br>", unsafe_allow_html=True)
+
+st.markdown("""
+<div style="
+    text-align: center;
+    color: #192A46;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 25px;
+">
+    Project Team
+</div>
+""", unsafe_allow_html=True)
+
+col1, col2, col3 = st.columns(3)
+
+team_members = [
+    {
+        "name": "Diah Ayu NurFadilah",
+        "photo": "assets/diah.jpg"
+    },
+    {
+        "name": "Rafa Shabiqa Adnin Imtiyaz",
+        "photo": "assets/rafa.jpg"
+    },
+    {
+        "name": "Muhammad Faiz",
+        "photo": "assets/faiz.jpg"
+    }
+]
+
+for col, member in zip([col1, col2, col3], team_members):
+
+    with col:
+
+        st.markdown("""
+        <div style="
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(25,42,70,0.04);
+        ">
+        """, unsafe_allow_html=True)
+
+        st.image(
+            member["photo"],
+            width=150
+        )
+
+        st.markdown(f"""
+        <div style="
+            color: #192A46;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 12px;
+            min-height: 40px;
+        ">
+            {member["name"]}
+        </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+st.markdown("<br>", unsafe_allow_html=True)
+
+st.markdown("""
+<div style="
+    text-align: center;
+    color: #9AA6B9;
+    font-size: 11px;
+    padding: 10px;
+">
+    Department of Statistics · Faculty of Science and Data Analytics
+</div>
+""", unsafe_allow_html=True)
+
