@@ -1015,6 +1015,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+
 # =========================================================
 # PROJECT INFORMATION & TEAM MEMBERS
 # =========================================================
@@ -1076,15 +1077,15 @@ col1, col2, col3 = st.columns(3)
 team_members = [
     {
         "name": "Diah Ayu NurFadilah",
-        "photo": "assets/diah.jpg"
+        "photo": "diah.jpeg"
     },
     {
         "name": "Rafa Shabiqa Adnin Imtiyaz",
-        "photo": "assets/rafa.jpg"
+        "photo": "rafa.jpeg"
     },
     {
         "name": "Muhammad Faiz",
-        "photo": "assets/faiz.jpg"
+        "photo": "faiz.jpg"
     }
 ]
 
@@ -1133,4 +1134,3 @@ st.markdown("""
     Department of Statistics · Faculty of Science and Data Analytics
 </div>
 """, unsafe_allow_html=True)
-
