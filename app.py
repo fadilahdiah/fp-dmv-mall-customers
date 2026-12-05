@@ -1,362 +1,452 @@
-
-import streamlit as st
+mport streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from pathlib import Path
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans, AgglomerativeClustering
 from sklearn.metrics import (
     silhouette_score,
     davies_bouldin_score,
-    calinski_harabasz_score,
+    calinski_harabasz_score
 )
 
-# =========================================================
-# PAGE CONFIGURATION
-# =========================================================
+
 st.set_page_config(
     page_title="Mall Customer Segmentation",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="expanded"
 )
-
 # =========================================================
-# CUSTOM STYLE
+# PROJECT TEAM
 # =========================================================
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-    html, body, [class*="css"] {
-        font-family: 'DM Sans', sans-serif;
+st.markdown("<br>", unsafe_allow_html=True)
+
+st.markdown("""
+<div style="
+    text-align: center;
+    color: #192A46;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 30px;
+">
+    Project Team
+</div>
+""", unsafe_allow_html=True)
+
+team_members = [
+    {
+        "name": "Diah Ayu NurFadilah",
+        "photo": "diah.jpeg"
+    },
+    {
+        "name": "Rafa Shabiqa Adnin Imtiyaz",
+        "photo": "rafa.jpeg"
+    },
+    {
+        "name": "Muhammad Faiz",
+        "photo": "faiz.jpg"
     }
+]
 
-    .stApp {
-        background-color: #F5F7FB;
-        color: #19243A;
-    }
+col1, col2, col3 = st.columns(3, gap="large")
 
-    .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-        max-width: 1450px;
-    }
+for col, member in zip([col1, col2, col3], team_members):
 
-    [data-testid="stSidebar"] {
-        background-color: #101C35;
-        border-right: 1px solid #253653;
-    }
+    with col:
 
-    [data-testid="stSidebar"] * {
-        color: #FFFFFF;
-    }
+        with st.container(border=True):
 
-    [data-testid="stSidebar"] .stRadio label {
-        padding: 8px 10px;
-        border-radius: 8px;
-    }
+            # Center image
+            left, center, right = st.columns([1, 2, 1])
 
-    [data-testid="stSidebar"] hr {
-        border-color: #34435D;
-    }
+            with center:
+                st.image(
+                    member["photo"],
+                    width=180
+                )
 
-    h1 {
-        color: #15233D !important;
-        font-size: 34px !important;
-        font-weight: 800 !important;
-        letter-spacing: -1px;
-    }
+            # Member name
+            st.markdown(
+                f"""
+                <div style="
+                    text-align: center;
+                    color: #192A46;
+                    font-size: 14px;
+                    font-weight: 700;
+                    min-height: 45px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    margin-top: 12px;
+                ">
+                    {member["name"]}
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
-    h2, h3 {
-        color: #192A46 !important;
-        font-weight: 700 !important;
-    }
+# Footer
+st.markdown("<br>", unsafe_allow_html=True)
 
-    p {
-        color: #65728A;
-    }
+st.markdown("""
+<div style="
+    text-align: center;
+    color: #9AA6B9;
+    font-size: 11px;
+    padding: 10px;
+">
+    Department of Statistics · Faculty of Science and Data Analytics
+</div>
+""", unsafe_allow_html=True)
 
-    .metric-card {
-        background: #FFFFFF;
-        padding: 23px 24px;
-        border-radius: 15px;
-        border: 1px solid #E8EDF5;
-        box-shadow: 0 4px 15px rgba(25, 42, 70, 0.04);
-        min-height: 120px;
-    }
 
-    .metric-label {
-        color: #8190A8;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 12px;
-    }
+st.markdown("""
+<style>
 
-    .metric-value {
-        color: #192A46;
-        font-size: 29px;
-        font-weight: 800;
-        letter-spacing: -0.8px;
-    }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-    .metric-note {
-        color: #9AA6B9;
-        font-size: 12px;
-        margin-top: 5px;
-    }
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
 
-    .section-title {
-        color: #192A46;
-        font-size: 19px;
-        font-weight: 700;
-        margin-top: 15px;
-        margin-bottom: 5px;
-    }
+.stApp {
+    background-color: #F5F7FB;
+    color: #19243A;
+}
 
-    .section-description {
-        color: #8290A5;
-        font-size: 13px;
-        margin-bottom: 18px;
-    }
+/* Main content */
 
-    .stButton > button {
-        background: #3159A6;
-        color: white;
-        border: none;
-        border-radius: 9px;
-        padding: 10px 22px;
-        font-weight: 600;
-        transition: 0.2s;
-    }
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
 
-    .stButton > button:hover {
-        background: #244783;
-        color: white;
-        border: none;
-    }
+/* Sidebar */
 
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="input"] > div {
-        border-radius: 9px;
-        border-color: #DCE3EF;
-    }
+[data-testid="stSidebar"] {
+    background-color: #101C35;
+    border-right: 1px solid #253653;
+}
 
-    [data-testid="stDataFrame"] {
-        border: 1px solid #E8EDF5;
-        border-radius: 10px;
-        overflow: hidden;
-    }
+[data-testid="stSidebar"] * {
+    color: #FFFFFF;
+}
 
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 15px;
-    }
+[data-testid="stSidebar"] .stRadio label {
+    padding: 8px 10px;
+    border-radius: 8px;
+}
 
-    .stTabs [data-baseweb="tab"] {
-        font-weight: 600;
-    }
+[data-testid="stSidebar"] hr {
+    border-color: #34435D;
+}
 
-    hr {
-        border-color: #E6EBF3;
-    }
+/* Titles */
 
-    .team-name {
-        color: #192A46;
-        font-size: 14px;
-        font-weight: 700;
-        text-align: center;
-        min-height: 42px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 12px;
-    }
+h1 {
+    color: #15233D !important;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
 
-    .team-role {
-        color: #8290A5;
-        font-size: 12px;
-        text-align: center;
-        margin-top: -4px;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+h2, h3 {
+    color: #192A46 !important;
+    font-weight: 700 !important;
+}
 
-# =========================================================
-# LOAD DATA
-# =========================================================
+p {
+    color: #65728A;
+}
+
+/* Metric cards */
+
+.metric-card {
+    background: #FFFFFF;
+    padding: 23px 24px;
+    border-radius: 15px;
+    border: 1px solid #E8EDF5;
+    box-shadow: 0 4px 15px rgba(25, 42, 70, 0.04);
+    min-height: 120px;
+}
+
+.metric-label {
+    color: #8190A8;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.metric-value {
+    color: #192A46;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.metric-note {
+    color: #9AA6B9;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Section headers */
+
+.section-title {
+    color: #192A46;
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.section-description {
+    color: #8290A5;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: #3159A6;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.stButton > button:hover {
+    background: #244783;
+    color: white;
+    border: none;
+}
+
+/* Inputs */
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    border-radius: 9px;
+    border-color: #DCE3EF;
+}
+
+/* Dataframes */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #E8EDF5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Tabs */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 15px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-weight: 600;
+}
+
+/* Dividers */
+
+hr {
+    border-color: #E6EBF3;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+
 @st.cache_data
 def load_data():
     data = pd.read_csv("Mall_Customers.csv")
 
-    data = data.rename(
-        columns={
-            "Annual Income (k$)": "Income",
-            "Spending Score (1-100)": "Score",
-        }
-    )
+    data = data.rename(columns={
+        "Annual Income (k$)": "Income",
+        "Spending Score (1-100)": "Score"
+    })
 
-    required_columns = ["CustomerID", "Gender", "Age", "Income", "Score"]
-    missing_columns = [col for col in required_columns if col not in data.columns]
+    required_columns = [
+        "CustomerID",
+        "Gender",
+        "Age",
+        "Income",
+        "Score"
+    ]
+
+    missing_columns = [
+        col for col in required_columns if col not in data.columns
+    ]
 
     if missing_columns:
-        raise ValueError(f"Missing columns: {', '.join(missing_columns)}")
+        raise ValueError(
+            f"Missing columns: {', '.join(missing_columns)}"
+        )
 
     for col in ["Age", "Income", "Score"]:
         data[col] = pd.to_numeric(data[col], errors="coerce")
 
     data = data.dropna(subset=["Income", "Score"]).copy()
+
     return data
 
 
 try:
     df = load_data()
 except FileNotFoundError:
-    st.error(
-        "Mall_Customers.csv was not found. Place the CSV file in the same "
-        "folder as this Streamlit application."
-    )
+    st.error("Mall_Customers.csv was not found. Please place the file in the same folder as this application.")
     st.stop()
-except (ValueError, pd.errors.ParserError) as error:
+except ValueError as error:
     st.error(str(error))
     st.stop()
 
-if len(df) < 3:
-    st.error("The dataset needs at least three valid customers.")
-    st.stop()
-
-# =========================================================
-# PREPARE CLUSTERING DATA
-# =========================================================
-feature_columns = ["Income", "Score"]
-X = df[feature_columns]
+X = df[["Income", "Score"]]
 
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
 max_clusters = min(10, len(df) - 1)
 
-# =========================================================
-# SIDEBAR
-# =========================================================
+if max_clusters < 2:
+    st.error("The dataset needs at least three valid customers.")
+    st.stop()
+
+
+
 with st.sidebar:
-    st.markdown(
-        """
-        <div style="padding: 12px 4px 25px 4px;">
-            <div style="
-                font-size: 12px;
-                color: #93A8CE;
-                font-weight: 700;
-                letter-spacing: 2px;
-            ">
-                CUSTOMER ANALYTICS
-            </div>
-            <div style="
-                font-size: 23px;
-                color: white;
-                font-weight: 800;
-                margin-top: 5px;
-            ">
-                Mall Insights
-            </div>
-            <div style="
-                font-size: 12px;
-                color: #91A0B8;
-                margin-top: 5px;
-            ">
-                Customer Segmentation
-            </div>
+
+    st.markdown("""
+    <div style="padding: 12px 4px 25px 4px;">
+        <div style="
+            font-size: 12px;
+            color: #93A8CE;
+            font-weight: 700;
+            letter-spacing: 2px;
+        ">
+            CUSTOMER ANALYTICS
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        <div style="
+            font-size: 23px;
+            color: white;
+            font-weight: 800;
+            margin-top: 5px;
+        ">
+            Mall Insights
+        </div>
+        <div style="
+            font-size: 12px;
+            color: #91A0B8;
+            margin-top: 5px;
+        ">
+            Customer Segmentation
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("---")
+
     st.markdown("### Navigation")
 
     menu = st.radio(
         "Select Page",
-        ["Overview", "Dataset", "Visualizations", "Clustering", "Prediction"],
-        label_visibility="collapsed",
+        [
+            "Overview",
+            "Dataset",
+            "Visualizations",
+            "Clustering",
+            "Prediction"
+        ],
+        label_visibility="collapsed"
     )
 
     st.markdown("---")
+
     st.markdown("### Model Settings")
 
     k = st.slider(
         "Number of Clusters",
         min_value=2,
         max_value=max_clusters,
-        value=min(5, max_clusters),
+        value=min(5, max_clusters)
     )
 
     st.markdown("---")
-    st.markdown(
-        """
-        <div style="
-            color: #91A0B8;
-            font-size: 11px;
-            line-height: 1.8;
-        ">
-            <b style="color: white;">MALL INSIGHTS</b><br>
-            Customer Analytics Dashboard<br>
-            K-Means &amp; Agglomerative Clustering
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
-# =========================================================
-# CLUSTERING MODELS
-# =========================================================
-kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
+    st.markdown("""
+    <div style="
+        color: #91A0B8;
+        font-size: 11px;
+        line-height: 1.8;
+    ">
+        <b style="color: white;">MALL INSIGHTS</b><br>
+        Customer Analytics Dashboard<br>
+        K-Means & Agglomerative Clustering
+    </div>
+    """, unsafe_allow_html=True)
+
+
+
+kmeans = KMeans(
+    n_clusters=k,
+    random_state=42,
+    n_init=10
+)
+
 df["KMeans"] = kmeans.fit_predict(X_scaled)
 
-agg = AgglomerativeClustering(n_clusters=k, linkage="ward")
+agg = AgglomerativeClustering(
+    n_clusters=k,
+    linkage="ward"
+)
+
 df["Agglomerative"] = agg.fit_predict(X_scaled)
 
-# =========================================================
-# HELPER FUNCTIONS
-# =========================================================
+
 def metric_card(label, value, note=""):
-    st.markdown(
-        f"""
-        <div class="metric-card">
-            <div class="metric-label">{label}</div>
-            <div class="metric-value">{value}</div>
-            <div class="metric-note">{note}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown(f"""
+    <div class="metric-card">
+        <div class="metric-label">{label}</div>
+        <div class="metric-value">{value}</div>
+        <div class="metric-note">{note}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 def section_header(title, description=None):
     st.markdown(
         f'<div class="section-title">{title}</div>',
-        unsafe_allow_html=True,
+        unsafe_allow_html=True
     )
+
     if description:
         st.markdown(
             f'<div class="section-description">{description}</div>',
-            unsafe_allow_html=True,
+            unsafe_allow_html=True
         )
 
 
 def style_chart(ax):
     ax.set_facecolor("#FFFFFF")
     ax.figure.set_facecolor("#FFFFFF")
+
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
+
     ax.spines["left"].set_color("#E5EAF2")
     ax.spines["bottom"].set_color("#E5EAF2")
+
     ax.tick_params(colors="#75839A")
     ax.xaxis.label.set_color("#596981")
     ax.yaxis.label.set_color("#596981")
+
     ax.grid(axis="y", alpha=0.15)
 
 
@@ -366,104 +456,19 @@ def calculate_evaluation():
     for method in ["KMeans", "Agglomerative"]:
         labels = df[method]
 
-        if len(set(labels)) < 2 or len(set(labels)) >= len(df):
-            results.append(
-                {
-                    "Method": method,
-                    "Silhouette Score": None,
-                    "Davies-Bouldin Index": None,
-                    "Calinski-Harabasz Score": None,
-                }
+        results.append({
+            "Method": method,
+            "Silhouette Score": silhouette_score(X_scaled, labels),
+            "Davies-Bouldin Index": davies_bouldin_score(X_scaled, labels),
+            "Calinski-Harabasz Score": calinski_harabasz_score(
+                X_scaled, labels
             )
-            continue
-
-        results.append(
-            {
-                "Method": method,
-                "Silhouette Score": silhouette_score(X_scaled, labels),
-                "Davies-Bouldin Index": davies_bouldin_score(X_scaled, labels),
-                "Calinski-Harabasz Score": calinski_harabasz_score(
-                    X_scaled, labels
-                ),
-            }
-        )
+        })
 
     return pd.DataFrame(results)
 
 
-def show_project_team():
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown(
-        """
-        <div style="
-            text-align: center;
-            color: #192A46;
-            font-size: 20px;
-            font-weight: 800;
-            margin-bottom: 25px;
-        ">
-            Project Team
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    team_members = [
-        {"name": "Diah Ayu NurFadilah", "photo": "diah.jpeg"},
-        {"name": "Rafa Shabiqa Adnin Imtiyaz", "photo": "rafa.jpeg"},
-        {"name": "Muhammad Faiz", "photo": "faiz.jpg"},
-    ]
-
-    columns = st.columns(3, gap="large")
-
-    for column, member in zip(columns, team_members):
-        with column:
-            with st.container(border=True):
-                photo_path = Path(member["photo"])
-
-                if photo_path.is_file():
-                    left, center, right = st.columns([1, 2, 1])
-                    with center:
-                        st.image(str(photo_path), use_container_width=True)
-                else:
-                    st.warning(f"Photo not found: {member['photo']}")
-
-                st.markdown(
-                    f'<div class="team-name">{member["name"]}</div>',
-                    unsafe_allow_html=True,
-                )
-
-
-def show_footer():
-    st.markdown("<br><br>", unsafe_allow_html=True)
-    st.markdown("---")
-    st.markdown(
-        """
-        <div style="
-            text-align: center;
-            color: #9AA6B9;
-            font-size: 12px;
-            padding: 8px;
-        ">
-            Mall Insights | Customer Segmentation Dashboard
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-# =========================================================
-# OVERVIEW PAGE
-# =========================================================
 if menu == "Overview":
-
-    # Banner image appears above the title.
-    banner_path = Path("banner.png")
-
-    if banner_path.is_file():
-        banner_left, banner_center, banner_right = st.columns([1, 8, 1])
-
-        with banner_center:
-            st.image(str(banner_path), use_container_width=True)
 
     st.title("Mall Customer Segmentation")
 
@@ -472,6 +477,7 @@ if menu == "Overview":
     )
 
     st.markdown("<br>", unsafe_allow_html=True)
+
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -529,7 +535,6 @@ if menu == "Overview":
 
         ax.set_xlabel("Annual Income (k$)")
         ax.set_ylabel("Spending Score (1-100)")
-
         ax.set_title(
             "K-Means Customer Segments",
             loc="left",
@@ -559,7 +564,7 @@ if menu == "Overview":
             labels=gender_counts.index,
             autopct="%1.1f%%",
             startangle=90,
-            colors=["#3159A6", "#79A6E8"][:len(gender_counts)],
+            colors=["#3159A6", "#79A6E8"],
             wedgeprops={"width": 0.42, "edgecolor": "white"},
             textprops={"color": "#596981", "fontsize": 10}
         )
@@ -577,6 +582,7 @@ if menu == "Overview":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+
     section_header("Cluster Summary")
 
     summary = (
@@ -593,15 +599,7 @@ if menu == "Overview":
         hide_index=True
     )
 
-    # Project Team at the bottom of Overview.
-    show_project_team()
 
-    show_footer()
-
-
-# =========================================================
-# DATASET PAGE
-# =========================================================
 elif menu == "Dataset":
 
     st.title("Customer Dataset")
@@ -629,13 +627,9 @@ elif menu == "Dataset":
         )
 
     with col3:
-        missing_numeric = df[
-            ["Age", "Income", "Score"]
-        ].isna().sum().sum()
-
         metric_card(
             "Missing Values",
-            f"{missing_numeric}",
+            f"{df[['Age', 'Income', 'Score']].isna().sum().sum()}",
             "Numeric attributes"
         )
 
@@ -644,15 +638,13 @@ elif menu == "Dataset":
     section_header("Customer Records")
 
     st.dataframe(
-        df[
-            [
-                "CustomerID",
-                "Gender",
-                "Age",
-                "Income",
-                "Score"
-            ]
-        ],
+        df[[
+            "CustomerID",
+            "Gender",
+            "Age",
+            "Income",
+            "Score"
+        ]],
         use_container_width=True,
         hide_index=True
     )
@@ -680,12 +672,7 @@ elif menu == "Dataset":
         mime="text/csv"
     )
 
-    show_footer()
 
-
-# =========================================================
-# VISUALIZATIONS PAGE
-# =========================================================
 elif menu == "Visualizations":
 
     st.title("Data Visualizations")
@@ -695,6 +682,8 @@ elif menu == "Visualizations":
     )
 
     st.markdown("<br>", unsafe_allow_html=True)
+
+
 
     section_header(
         "Variable Distribution",
@@ -738,6 +727,8 @@ elif menu == "Visualizations":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+
+
     col1, col2 = st.columns(2)
 
     with col1:
@@ -751,7 +742,7 @@ elif menu == "Visualizations":
             x="Income",
             y="Score",
             hue="Gender",
-            palette="Set1",
+            palette=["#3159A6", "#E69B75"],
             s=65,
             alpha=0.8,
             ax=ax
@@ -798,12 +789,8 @@ elif menu == "Visualizations":
         st.pyplot(fig, use_container_width=True)
         plt.close(fig)
 
-    show_footer()
 
 
-# =========================================================
-# CLUSTERING PAGE
-# =========================================================
 elif menu == "Clustering":
 
     st.title("Customer Clustering")
@@ -814,6 +801,8 @@ elif menu == "Clustering":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+
+
     metode = st.selectbox(
         "Select Clustering Method",
         ["KMeans", "Agglomerative"]
@@ -821,13 +810,15 @@ elif menu == "Clustering":
 
     cluster_labels = df[metode]
 
+
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
         metric_card(
             "Number of Clusters",
-            f"{len(set(cluster_labels))}",
-            "Actual clusters"
+            f"{k}",
+            "Selected cluster count"
         )
 
     with col2:
@@ -845,6 +836,8 @@ elif menu == "Clustering":
         )
 
     st.markdown("<br>", unsafe_allow_html=True)
+
+
 
     section_header(
         "Cluster Visualization",
@@ -885,6 +878,8 @@ elif menu == "Clustering":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+
+
     section_header(
         "Clustering Evaluation",
         "Performance comparison using three clustering evaluation metrics."
@@ -905,6 +900,8 @@ elif menu == "Clustering":
     )
 
     st.markdown("<br>", unsafe_allow_html=True)
+
+
 
     left, right = st.columns(2)
 
@@ -944,12 +941,6 @@ elif menu == "Clustering":
             hide_index=True
         )
 
-    show_footer()
-
-
-# =========================================================
-# PREDICTION PAGE
-# =========================================================
 elif menu == "Prediction":
 
     st.title("Customer Segment Prediction")
@@ -960,7 +951,7 @@ elif menu == "Prediction":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([1, 1])
 
     with col1:
 
@@ -1000,16 +991,9 @@ elif menu == "Prediction":
 
         if predict_button:
 
-            new_customer = pd.DataFrame(
-                [[income, score]],
-                columns=feature_columns
-            )
+            new_customer = scaler.transform([[income, score]])
 
-            new_customer_scaled = scaler.transform(new_customer)
-
-            result = int(
-                kmeans.predict(new_customer_scaled)[0]
-            )
+            result = kmeans.predict(new_customer)[0]
 
             cluster_data = df[df["KMeans"] == result]
 
@@ -1019,24 +1003,19 @@ elif menu == "Prediction":
                 .round(2)
             )
 
-            st.markdown(
-                f"""
-                <div class="metric-card" style="padding: 28px;">
-                    <div class="metric-label">
-                        PREDICTED CUSTOMER SEGMENT
-                    </div>
-
-                    <div class="metric-value" style="font-size: 42px;">
-                        Cluster {result}
-                    </div>
-
-                    <div class="metric-note">
-                        Based on K-Means clustering
-                    </div>
+            st.markdown(f"""
+            <div class="metric-card" style="padding: 28px;">
+                <div class="metric-label">
+                    PREDICTED CUSTOMER SEGMENT
                 </div>
-                """,
-                unsafe_allow_html=True
-            )
+                <div class="metric-value" style="font-size: 42px;">
+                    Cluster {result}
+                </div>
+                <div class="metric-note">
+                    Based on K-Means clustering
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
 
             st.markdown("<br>", unsafe_allow_html=True)
 
@@ -1072,38 +1051,50 @@ elif menu == "Prediction":
 
         else:
 
-            st.markdown(
-                """
-                <div class="metric-card" style="
-                    min-height: 235px;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-                    align-items: center;
-                    text-align: center;
-                ">
-                    <div style="font-size: 38px; margin-bottom: 12px;">
-                        📊
-                    </div>
-
-                    <div style="
-                        font-size: 17px;
-                        font-weight: 700;
-                        color: #192A46;
-                    ">
-                        Ready for Prediction
-                    </div>
-
-                    <div style="
-                        font-size: 13px;
-                        color: #8A97AB;
-                        margin-top: 8px;
-                    ">
-                        Enter customer details to view the predicted segment.
-                    </div>
+            st.markdown("""
+            <div class="metric-card" style="
+                min-height: 235px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            ">
+                <div style="font-size: 38px; margin-bottom: 12px;">
+                    📊
                 </div>
-                """,
-                unsafe_allow_html=True
-            )
+                <div style="
+                    font-size: 17px;
+                    font-weight: 700;
+                    color: #192A46;
+                ">
+                    Ready for Prediction
+                </div>
+                <div style="
+                    font-size: 13px;
+                    color: #8A97AB;
+                    margin-top: 8px;
+                ">
+                    Enter customer details to view the predicted segment.
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
 
-    show_footer()
+
+
+st.markdown("<br><br>", unsafe_allow_html=True)
+st.markdown("---")
+
+st.markdown("""
+<div style="
+    text-align: center;
+    color: #9AA6B9;
+    font-size: 12px;
+    padding: 8px;
+">
+    Mall Insights | Customer Segmentation Dashboard
+</div>
+""", unsafe_allow_html=True)
+
+
+
