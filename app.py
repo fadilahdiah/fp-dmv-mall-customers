@@ -582,10 +582,13 @@ def inject_css():
             background: #FFFFFF;
         }
 
-        [data-testid="stTextInput"] input,
-        [data-testid="stNumberInput"] input {
-            color: #172342;
-        }
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    color: #172342 !important;
+    -webkit-text-fill-color: #172342 !important;
+    background-color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
 
         [data-testid="stDataFrame"] {
             border: 1px solid #E7DFD2;
