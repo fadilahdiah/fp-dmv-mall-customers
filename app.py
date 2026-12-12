@@ -479,35 +479,35 @@ def inject_css():
             font-weight: 800;
         }
 
-        .prediction-card {
-            background: #101A38;
-            border: 1px solid rgba(217, 174, 85, 0.45);
-            border-radius: 18px;
-            padding: 24px;
-            color: #FFFFFF;
-            box-shadow: 0 12px 28px rgba(16, 26, 56, 0.16);
-        }
+.prediction-card {
+    background: #101A38;
+    border: 1px solid rgba(217, 174, 85, 0.45);
+    border-radius: 18px;
+    padding: 24px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 28px rgba(16, 26, 56, 0.16);
+}
 
-        .prediction-label {
-            color: #F1D18A;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-        }
+.prediction-label {
+    color: #F1D18A !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
 
-        .prediction-value {
-            color: #F1D18A;
-            font-size: 38px;
-            font-weight: 800;
-            margin-top: 8px;
-        }
+.prediction-value {
+    color: #F1D18A !important;
+    font-size: 38px;
+    font-weight: 800;
+    margin-top: 8px;
+}
 
-        .prediction-note {
-            color: #F1D18A;
-            font-size: 12px;
-            margin-top: 7px;
-        }
+.prediction-note {
+    color: #F1D18A !important;
+    font-size: 12px;
+    margin-top: 7px;
+}
 
         .ready-card {
             min-height: 275px;
