@@ -497,7 +497,7 @@ def inject_css():
         }
 
         .prediction-value {
-            color: ##F1D18A;
+            color: #F1D18A;
             font-size: 38px;
             font-weight: 800;
             margin-top: 8px;
