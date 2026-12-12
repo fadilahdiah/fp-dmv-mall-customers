@@ -497,14 +497,14 @@ def inject_css():
         }
 
         .prediction-value {
-            color: #FFFFFF;
+            color: ##F1D18A;
             font-size: 38px;
             font-weight: 800;
             margin-top: 8px;
         }
 
         .prediction-note {
-            color: #AAB5C8;
+            color: #F1D18A;
             font-size: 12px;
             margin-top: 7px;
         }
