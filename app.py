@@ -24,27 +24,27 @@ st.set_page_config(
 )
 
 
-PRIMARY_NAVY = "#101A38"
-SECONDARY_NAVY = "#19264A"
-CREAM = "#F8F4EC"
+PRIMARY_NAVY = "#123B36"      # hijau tua (sidebar, judul angka)
+SECONDARY_NAVY = "#E8553E"    # coral (aksen utama)
+CREAM = "#F4F2EE"
 CARD_WHITE = "#FFFFFF"
-GOLD = "#DBAA47"
-LIGHT_GOLD = "#D9B76F"
-PRIMARY_TEXT = "#172342"
-SECONDARY_TEXT = "#77839B"
-BORDER = "#E7DFD2"
-SUCCESS_GREEN = "#279B70"
+GOLD = "#E8553E"
+LIGHT_GOLD = "#F2B134"
+PRIMARY_TEXT = "#1C1F23"
+SECONDARY_TEXT = "#5E636B"
+BORDER = "#E2DED6"
+SUCCESS_GREEN = "#1F7A6D"
 CLUSTER_COLORS = [
-    "#DAAA4C",
-    "#19264A",
-    "#279B70",
-    "#5C79A5",
-    "#C06C57",
-    "#8A6DA8",
-    "#6EA89A",
-    "#DEAD53",
-    "#A8A8A8",
-    "#5D85B3",
+    "#E8553E",
+    "#1F7A6D",
+    "#F2B134",
+    "#3D5A98",
+    "#9B4F96",
+    "#7A8B3C",
+    "#D98A6C",
+    "#5BA3B5",
+    "#8C8C8C",
+    "#B5446E",
 ]
 
 
@@ -52,31 +52,16 @@ def inject_css():
     st.markdown(
         """
         <style>
-        :root {
-            --navy: #101A38;
-            --secondary-navy: #19264A;
-            --cream: #F8F4EC;
-            --gold: #D9AE55;
-            --light-gold: #F1D18A;
-            --text: #172342;
-            --secondary-text: #77839B;
-            --border: #E7DFD2;
-            --success: #279B70;
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+        html, body, [class*="css"], .stApp {
+            font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
         }
 
-        html, body, [class*="css"] {
-            font-family: "Segoe UI", Arial, sans-serif;
-        }
-
-        .stApp {
-            background: #F8F4EC;
-            color: #172342;
-        }
-
+        .stApp,
         div[data-testid="stAppViewContainer"] {
-            background:
-                radial-gradient(circle at 95% 2%, rgba(217, 174, 85, 0.10), transparent 24%),
-                #F8F4EC;
+            background: #F4F2EE;
+            color: #1C1F23;
         }
 
         [data-testid="stHeader"] {
@@ -90,12 +75,13 @@ def inject_css():
         .block-container {
             padding-top: 1.25rem;
             padding-bottom: 3rem;
-            max-width: 1500px;
+            max-width: 1400px;
         }
 
+        /* ---------- sidebar ---------- */
         [data-testid="stSidebar"] {
-            background: #101A38;
-            border-right: 1px solid rgba(217, 174, 85, 0.24);
+            background: #123B36;
+            border-right: none;
         }
 
         [data-testid="stSidebar"] > div:first-child {
@@ -103,84 +89,75 @@ def inject_css():
         }
 
         [data-testid="stSidebar"] * {
-            color: #FFFFFF;
+            color: #F4F2EE;
         }
 
         [data-testid="stSidebar"] hr {
-            border-color: rgba(255, 255, 255, 0.10);
-            margin: 1.15rem 0;
+            border-color: rgba(255, 255, 255, 0.12);
+            margin: 1.1rem 0;
         }
 
         [data-testid="stSidebar"] h3 {
-            color: #F1D18A !important;
+            color: #9FC4BC !important;
             font-size: 12px !important;
-            font-weight: 700 !important;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            margin: 0 0 0.7rem 0;
+            font-weight: 600 !important;
+            margin: 0 0 0.6rem 0;
         }
 
         [data-testid="stSidebar"] [role="radiogroup"] label {
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 12px;
-            padding: 11px 13px;
-            margin: 5px 0;
-            transition: all 0.18s ease;
+            border-left: 3px solid transparent;
+            border-radius: 0 6px 6px 0;
+            padding: 9px 12px;
+            margin: 2px 0;
+            width: 100%;
+        }
+
+        /* sembunyiin bulatan radio */
+        [data-testid="stSidebar"] [role="radiogroup"] label > div > div:not([data-testid="stMarkdownContainer"]) {
+            display: none;
         }
 
         [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(217, 174, 85, 0.22);
-            transform: translateX(2px);
+            background: rgba(255, 255, 255, 0.06);
         }
 
         [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-            background: linear-gradient(90deg, #D9AE55 0%, #F1D18A 100%);
-            border-color: #F1D18A;
-            box-shadow: 0 7px 18px rgba(217, 174, 85, 0.22);
+            background: rgba(255, 255, 255, 0.10);
+            border-left-color: #E8553E;
         }
 
         [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) * {
-            color: #101A38 !important;
-            font-weight: 700 !important;
-        }
-
-        [data-testid="stSidebar"] [data-testid="stSlider"] {
-            padding-top: 0.25rem;
+            color: #FFFFFF !important;
+            font-weight: 600 !important;
         }
 
         [data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"] {
-            background: #D9AE55 !important;
-            border-color: #F1D18A !important;
-        }
-
-        [data-testid="stSidebar"] [data-testid="stSlider"] input[type="range"] {
-            accent-color: #D9AE55;
+            background: #E8553E !important;
+            border-color: #E8553E !important;
         }
 
         [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-            color: #AAB5C8;
+            color: #B9D3CD;
         }
 
+        /* ---------- teks umum ---------- */
         h1, h2, h3, h4 {
-            color: #172342 !important;
+            color: #1C1F23 !important;
         }
 
         p, label, [data-testid="stMarkdownContainer"] p {
-            color: #77839B;
+            color: #5E636B;
         }
 
         .topbar {
-            background: rgba(255, 255, 255, 0.96);
-            border: 1px solid #E7DFD2;
-            border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(16, 26, 56, 0.06);
-            padding: 15px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2DED6;
+            border-radius: 10px;
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.7rem;
+            margin-bottom: 1.5rem;
         }
 
         .topbar-brand {
@@ -189,24 +166,24 @@ def inject_css():
         }
 
         .topbar-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
-            background: #101A38;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #123B36;
             display: grid;
             place-items: center;
             margin-right: 12px;
-            color: #D9AE55;
+            color: #FFFFFF;
         }
 
         .topbar-title {
-            color: #172342;
+            color: #1C1F23;
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .topbar-subtitle {
-            color: #77839B;
+            color: #5E636B;
             font-size: 12px;
             margin-top: 2px;
         }
@@ -215,182 +192,146 @@ def inject_css():
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 4px 4px 12px 4px;
+            padding: 4px 4px 10px 4px;
         }
 
         .brand-mark {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: #D9AE55;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: #E8553E;
             display: grid;
             place-items: center;
-            color: #101A38;
-            box-shadow: 0 8px 20px rgba(217, 174, 85, 0.22);
+            color: #FFFFFF;
         }
 
         .brand-name {
             color: #FFFFFF;
+            font-family: "Fraunces", Georgia, serif;
             font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.4px;
+            font-weight: 700;
         }
 
         .brand-subtitle {
-            color: #F1D18A;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            margin-top: 3px;
-            text-transform: uppercase;
+            color: #9FC4BC;
+            font-size: 12px;
+            margin-top: 2px;
         }
 
         .sidebar-footer {
-            padding: 16px;
-            border: 1px solid rgba(217, 174, 85, 0.26);
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.035);
+            padding: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .sidebar-footer-title {
-            color: #F1D18A;
+            color: #FFFFFF;
             font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
+            font-weight: 600;
         }
 
         .sidebar-footer-text {
-            color: #AAB5C8;
+            color: #B9D3CD;
             font-size: 11px;
             line-height: 1.7;
-            margin-top: 7px;
+            margin-top: 6px;
         }
 
+        /* ---------- header halaman ---------- */
         .page-header {
-            margin: 0.15rem 0 1.6rem 0;
+            margin: 0.15rem 0 1.5rem 0;
         }
 
         .page-eyebrow {
-            color: #D9AE55;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            margin-bottom: 7px;
+            color: #E8553E;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
         .page-title {
-            color: #172342;
-            font-size: 34px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.15;
+            color: #1C1F23;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.1;
         }
 
         .page-subtitle {
-            color: #77839B;
-            font-size: 14px;
-            margin-top: 7px;
-            max-width: 760px;
+            color: #5E636B;
+            font-size: 15px;
+            margin-top: 8px;
+            max-width: 720px;
             line-height: 1.6;
         }
 
         .section-header {
-            border-left: 4px solid #D9AE55;
-            padding-left: 12px;
             margin: 0.25rem 0 1rem 0;
         }
 
         .section-title {
-            color: #172342;
+            color: #1C1F23;
             font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 4px;
+            font-weight: 700;
+            margin-bottom: 3px;
         }
 
         .section-description {
-            color: #77839B;
-            font-size: 12px;
+            color: #5E636B;
+            font-size: 13px;
             line-height: 1.55;
         }
 
         div[data-testid="stVerticalBlockBorderWrapper"] {
             background: #FFFFFF;
-            border: 1px solid #E7DFD2 !important;
-            border-radius: 18px !important;
-            box-shadow: 0 10px 26px rgba(16, 26, 56, 0.055);
-            padding: 20px;
+            border: 1px solid #E2DED6 !important;
+            border-radius: 10px !important;
+            padding: 18px;
             margin-bottom: 1rem;
         }
 
+        /* ---------- kartu angka ---------- */
         .metric-card {
             background: #FFFFFF;
-            border: 1px solid #E7DFD2;
-            border-radius: 18px;
-            box-shadow: 0 10px 26px rgba(16, 26, 56, 0.055);
-            padding: 20px;
-            min-height: 126px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .metric-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: #D9AE55;
+            border: 1px solid #E2DED6;
+            border-radius: 10px;
+            padding: 18px 20px;
+            min-height: 120px;
         }
 
         .metric-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 13px;
+            margin-bottom: 8px;
         }
 
         .metric-label {
-            color: #77839B;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
+            color: #5E636B;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         .metric-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 11px;
-            display: grid;
-            place-items: center;
-            background: #F8F4EC;
-            color: #D9AE55;
-            font-size: 16px;
-            font-weight: 800;
+            display: none;
         }
 
         .metric-value {
-            color: #172342;
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -0.7px;
+            color: #123B36;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.1;
         }
 
         .metric-note {
-            color: #77839B;
-            font-size: 11px;
-            margin-top: 5px;
+            color: #8A8F96;
+            font-size: 12px;
+            margin-top: 4px;
         }
 
+        /* ---------- tim ---------- */
         .profile-card {
-            background: transparent;
-            border: none;
-            border-radius: 0;
             padding: 8px 4px;
-            text-align: left;
             height: 100%;
             display: flex;
             align-items: center;
@@ -398,18 +339,15 @@ def inject_css():
         }
 
         .profile-photo-frame {
-            width: 120px;
-            height: 120px;
-            aspect-ratio: 1 / 1;
+            width: 104px;
+            height: 104px;
             border-radius: 50%;
             overflow: hidden;
-            margin: 0;
-            border: 4px solid #F1D18A;
+            border: 3px solid #FFFFFF;
+            outline: 2px solid #E8553E;
             box-sizing: border-box;
-            box-shadow: 0 8px 20px rgba(16, 26, 56, 0.12);
-            flex: 0 0 120px;
+            flex: 0 0 104px;
             position: relative;
-            isolation: isolate;
         }
 
         .profile-photo {
@@ -417,8 +355,6 @@ def inject_css():
             inset: 0;
             width: 100%;
             height: 100%;
-            min-width: 100%;
-            min-height: 100%;
             object-fit: cover !important;
             object-position: center center !important;
             display: block;
@@ -426,16 +362,16 @@ def inject_css():
         }
 
         .profile-name {
-            color: #172342;
+            color: #1C1F23;
             font-size: 15px;
-            font-weight: 800;
-            line-height: 1.45;
+            font-weight: 700;
+            line-height: 1.35;
         }
 
         .profile-role {
-            color: #77839B;
-            font-size: 11px;
-            margin-top: 5px;
+            color: #5E636B;
+            font-size: 12px;
+            margin-top: 4px;
         }
 
         .profile-details {
@@ -446,9 +382,9 @@ def inject_css():
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 14px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid #E7DFD2;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #E2DED6;
         }
 
         .team-heading {
@@ -458,59 +394,56 @@ def inject_css():
         }
 
         .team-icon {
-            color: #D9AE55;
+            color: #E8553E;
             display: grid;
             place-items: center;
         }
 
         .team-title {
-            color: #172342;
-            font-size: 19px;
-            font-weight: 800;
+            color: #1C1F23;
+            font-size: 18px;
+            font-weight: 700;
         }
 
         .team-pill {
-            color: #B48226;
-            background: #F8F4EC;
-            border: 1px solid #E7DFD2;
-            border-radius: 999px;
-            padding: 8px 13px;
-            font-size: 11px;
-            font-weight: 800;
+            color: #123B36;
+            background: #E4EFEC;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
-.prediction-card {
-    background: #101A38;
-    border: 1px solid rgba(217, 174, 85, 0.45);
-    border-radius: 18px;
-    padding: 24px;
-    color: #FFFFFF;
-    box-shadow: 0 12px 28px rgba(16, 26, 56, 0.16);
-}
+        /* ---------- prediksi ---------- */
+        .prediction-card {
+            background: #123B36;
+            border-radius: 10px;
+            padding: 24px;
+            color: #FFFFFF;
+        }
 
-.prediction-label {
-    color: #F1D18A !important;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-}
+        .prediction-label {
+            color: #9FC4BC !important;
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-.prediction-value {
-    color: #F1D18A !important;
-    font-size: 38px;
-    font-weight: 800;
-    margin-top: 8px;
-}
+        .prediction-value {
+            color: #FFFFFF !important;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
 
-.prediction-note {
-    color: #F1D18A !important;
-    font-size: 12px;
-    margin-top: 7px;
-}
+        .prediction-note {
+            color: #F6B3A6 !important;
+            font-size: 13px;
+            margin-top: 6px;
+        }
 
         .ready-card {
-            min-height: 275px;
+            min-height: 260px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -520,128 +453,105 @@ def inject_css():
         }
 
         .ready-icon {
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            background: #F8F4EC;
-            color: #D9AE55;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #FBE3DE;
+            color: #E8553E;
             display: grid;
             place-items: center;
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 14px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .ready-title {
-            color: #172342;
+            color: #1C1F23;
             font-size: 17px;
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .ready-text {
-            color: #77839B;
-            font-size: 12px;
+            color: #5E636B;
+            font-size: 13px;
             line-height: 1.6;
-            margin-top: 7px;
+            margin-top: 6px;
             max-width: 310px;
         }
 
         .footer {
-            color: #77839B;
-            font-size: 11px;
+            color: #8A8F96;
+            font-size: 12px;
             text-align: center;
-            padding: 20px 10px 6px 10px;
-            border-top: 1px solid #E7DFD2;
-            margin-top: 2.2rem;
+            padding: 18px 10px 6px 10px;
+            border-top: 1px solid #E2DED6;
+            margin-top: 2rem;
         }
 
+        /* ---------- tombol & input ---------- */
         .stButton > button,
         [data-testid="stDownloadButton"] > button {
-            background: #D9AE55;
-            color: #101A38;
-            border: 1px solid #D9AE55;
-            border-radius: 11px;
-            padding: 10px 20px;
-            font-weight: 800;
-            transition: all 0.18s ease;
+            background: #E8553E;
+            color: #FFFFFF;
+            border: 1px solid #E8553E;
+            border-radius: 8px;
+            padding: 9px 20px;
+            font-weight: 600;
         }
 
         .stButton > button:hover,
         [data-testid="stDownloadButton"] > button:hover {
-            background: #F1D18A;
-            border-color: #F1D18A;
-            color: #101A38;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(217, 174, 85, 0.22);
+            background: #CF4430;
+            border-color: #CF4430;
+            color: #FFFFFF;
+        }
+
+        .stButton > button *,
+        [data-testid="stDownloadButton"] > button * {
+            color: #FFFFFF !important;
         }
 
         div[data-baseweb="select"] > div,
         div[data-baseweb="input"] > div {
-            border-radius: 10px;
-            border-color: #E7DFD2;
+            border-radius: 8px;
+            border-color: #E2DED6;
             background: #FFFFFF;
         }
 
-[data-testid="stTextInput"] input,
-[data-testid="stNumberInput"] input {
-    color: #172342 !important;
-    -webkit-text-fill-color: #172342 !important;
-    background-color: #FFFFFF !important;
-    font-weight: 600 !important;
-}
+        [data-testid="stTextInput"] input,
+        [data-testid="stNumberInput"] input {
+            color: #1C1F23 !important;
+            -webkit-text-fill-color: #1C1F23 !important;
+            background-color: #FFFFFF !important;
+            font-weight: 500 !important;
+        }
 
         [data-testid="stDataFrame"] {
-            border: 1px solid #E7DFD2;
-            border-radius: 14px;
+            border: 1px solid #E2DED6;
+            border-radius: 8px;
             overflow: hidden;
             background: #FFFFFF;
         }
 
-        [data-testid="stDataFrame"] [role="columnheader"] {
-            background: #101A38 !important;
-            color: #FFFFFF !important;
-            font-weight: 700;
-        }
-
-        [data-testid="stDataFrame"] [role="columnheader"] * {
-            color: #FFFFFF !important;
-        }
-
         [data-testid="stCaptionContainer"] {
-            color: #77839B;
+            color: #5E636B;
         }
 
         [data-testid="stProgress"] > div > div {
-            background: #D9AE55;
+            background: #E8553E;
         }
 
         [data-testid="stAlert"] {
-            border-radius: 12px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .page-header,
-        .topbar,
-        div[data-testid="stVerticalBlockBorderWrapper"],
-        .metric-card {
-            animation: fadeIn 0.32s ease-out;
+            border-radius: 8px;
         }
 
         @media (max-width: 900px) {
-            .topbar {
-                padding: 13px;
-            }
-
             .topbar-subtitle {
                 display: none;
             }
 
             .page-title {
-                font-size: 29px;
+                font-size: 30px;
             }
 
             [data-testid="column"] {
@@ -863,7 +773,7 @@ with st.sidebar:
                     <path d="M3 20V13M9 20V8M15 20V3M21 20H1"
                           stroke="currentColor" stroke-width="2"
                           stroke-linecap="round"/>
-                    <path d="M3 13L9 8L15 3" stroke="#101A38"
+                    <path d="M3 13L9 8L15 3" stroke="#123B36"
                           stroke-width="1.7" stroke-linecap="round"/>
                 </svg>
             </div>
@@ -882,16 +792,15 @@ with st.sidebar:
     menu = st.radio(
         "Select Page",
         [
-            "⌂  Overview",
-            "▤  Dataset",
-            "◫  Visualizations",
-            "✣  Clustering",
-            "↗  Prediction",
+            "Overview",
+            "Dataset",
+            "Visualizations",
+            "Clustering",
+            "Prediction",
         ],
         label_visibility="collapsed",
     )
 
-    menu = menu.split("  ", 1)[1]
 
     st.markdown("---")
     st.markdown("### Model Settings")
@@ -910,8 +819,7 @@ with st.sidebar:
         <div class="sidebar-footer">
             <div class="sidebar-footer-title">Mall Analytics</div>
             <div class="sidebar-footer-text">
-                Premium customer intelligence powered by K-Means and
-                Agglomerative clustering.
+                Final Project Data Mining dan Visualisasi, Statistika ITS 2026.
             </div>
         </div>
         """,
@@ -975,7 +883,7 @@ if menu == "Overview":
                     </div>
                     <div class="team-title">Project Team</div>
                 </div>
-                <div class="team-pill">★ Our Team</div>
+                <div class="team-pill">Kelompok</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1077,7 +985,7 @@ if menu == "Overview":
                 labels=gender_counts.index,
                 autopct="%1.1f%%",
                 startangle=90,
-                colors=[GOLD, SECONDARY_NAVY],
+                colors=[GOLD, PRIMARY_NAVY],
                 wedgeprops={"width": 0.42, "edgecolor": CARD_WHITE},
                 textprops={"color": PRIMARY_TEXT, "fontsize": 10},
             )
@@ -1350,7 +1258,7 @@ elif menu == "Visualizations":
                 y="Score",
                 hue="Gender",
                 hue_order=["Female", "Male"],
-                palette=[GOLD, SECONDARY_NAVY],
+                palette=[GOLD, PRIMARY_NAVY],
                 s=65,
                 alpha=0.86,
                 ax=ax,
@@ -1372,7 +1280,7 @@ elif menu == "Visualizations":
 
             correlation_cmap = LinearSegmentedColormap.from_list(
                 "mall_insights",
-                [CREAM, GOLD, PRIMARY_NAVY],
+                [PRIMARY_NAVY, CREAM, GOLD],
             )
 
             fig, ax = plt.subplots(figsize=(7, 5))
